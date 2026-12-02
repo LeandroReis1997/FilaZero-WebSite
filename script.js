@@ -87,10 +87,10 @@ const PRICING_PLANOS = [
     id: 'trial',
     nome: 'Teste grátis',
     precoLabel: 'Grátis',
-    precoSufixo: '/ 45 dias',
+    precoSufixo: '/ 15 dias',
     destaque: 'Começa no primeiro login',
     features: [
-      '45 dias grátis',
+      '15 dias grátis',
       '1 profissional (mesmo limite do Solo)',
       'Sem cartão no cadastro',
       'Senha definida por e-mail após o cadastro',
@@ -100,7 +100,7 @@ const PRICING_PLANOS = [
   {
     id: 'solo',
     nome: 'Solo',
-    precoMensal: 39.9,
+    precoMensal: 49.9,
     destaque: '1 profissional',
     features: [
       'Agendamentos ilimitados',
@@ -113,7 +113,7 @@ const PRICING_PLANOS = [
   {
     id: 'equipe',
     nome: 'Equipe',
-    precoMensal: 59.9,
+    precoMensal: 69.9,
     destaque: 'Até 5 profissionais',
     featured: true,
     badge: 'Mais popular',
@@ -128,7 +128,7 @@ const PRICING_PLANOS = [
   {
     id: 'pro',
     nome: 'Pro',
-    precoMensal: 89.9,
+    precoMensal: 99.9,
     destaque: 'Profissionais ilimitados',
     features: [
       'Agendamentos ilimitados',
@@ -237,7 +237,6 @@ const partnerTipoDropdown = document.querySelector('[data-partner-tipo-dropdown]
 const partnerSignupView = document.querySelector('[data-partner-signup-view]');
 const partnerSuccessView = document.querySelector('[data-partner-success-view]');
 const partnerActions = document.querySelector('[data-partner-actions]');
-const partnerLoginLink = document.querySelector('[data-partner-login-link]');
 const partnerTelefoneInput = document.querySelector('[data-partner-telefone]');
 const partnerDocumentoInput = document.querySelector('[data-partner-documento]');
 const partnerCepInput = document.querySelector('[data-partner-cep]');
@@ -518,16 +517,13 @@ const resetPartnerFormView = () => {
   closePartnerEstadoDropdown();
 };
 
-const showPartnerSuccess = (loginUrl) => {
+const showPartnerSuccess = () => {
   if (partnerSignupView) partnerSignupView.hidden = true;
   if (partnerSuccessView) partnerSuccessView.hidden = false;
-  if (partnerLoginLink) {
-    partnerLoginLink.href = loginUrl || `${SITE_CONFIG.adminPanelUrl}/login`;
-  }
   setPartnerFeedback('');
   closePartnerTipoDropdown();
   closePartnerEstadoDropdown();
-  partnerSuccessView?.querySelector('.btn')?.focus?.();
+  partnerSuccessView?.querySelector('[data-close-partner-modal]')?.focus?.();
 };
 
 const loadPartnerTipos = async () => {
@@ -690,7 +686,7 @@ partnerForm?.addEventListener('submit', async (event) => {
       throw new Error(data?.mensagem || 'Não foi possível criar seu acesso agora.');
     }
 
-    showPartnerSuccess(data?.login_url || `${SITE_CONFIG.adminPanelUrl}/login`);
+    showPartnerSuccess();
     partnerForm.reset();
     setPartnerTipoValue('', '');
     setPartnerEstadoValue('', '');
